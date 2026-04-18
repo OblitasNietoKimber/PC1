@@ -1,0 +1,107 @@
+.container{
+    display: grid;
+    grid-template-areas:
+        "header header header header"
+        "sidebar sidebar main main"
+        "sidebar sidebar main main"
+        "sidebar sidebar main main"
+        "sidebar sidebar main main"
+        "sidebar sidebar main main"
+        "footer footer footer footer";
+    grid-template-columns: 100px 100px 1fr 200px;
+    height: 100vh;
+}
+.header{
+    grid-area: header;
+    background-color:black;
+    color: white;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+.sidebar{
+    grid-area: sidebar;
+    background-color: red;
+    padding: 20px;
+}
+.sidebar ul{
+    list-style: none;
+    padding: 0;
+}
+.sidebar a{
+    font-size: 20px;
+    text-decoration: none;
+    color: black;
+    display: block;
+    padding: 10px 0;
+}
+.widget{
+    grid-column: 1 / span 2;
+    grid-row: 6;
+    background-color: orange;
+    padding: 20px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+img{    
+    width: 200px;
+    height: 150px;
+}
+.main{
+    background-image: url(img/fondo.webp);
+    background-size: cover;
+    grid-area: main;
+    padding: 20px;
+}
+.cards{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 25px;
+    justify-content: flex-start; 
+    align-items: center;
+}
+.card{
+    background-color: violet;
+    padding: 20px;
+    width: 350px;
+    height: 100px;
+}
+.footer{
+    grid-area: footer;
+    background-color:blue;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+@media (max-width: 768px) {
+    .container {
+        grid-template-areas:
+            "header"
+            "main"
+            "sidebar"
+            "footer";
+        grid-template-columns: 1fr;
+    }
+    .card {
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+    }
+    .sidebar {
+        display: none;
+    }
+    .widget{
+    grid-column: 1 / span 2;
+    grid-row: 3;
+    background-color: orange;
+    padding: 20px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+}
